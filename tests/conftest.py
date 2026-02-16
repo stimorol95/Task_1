@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import Mock
-
+from praktikum.burger import Burger
 from praktikum.bun import Bun
 from praktikum.ingredient import Ingredient
 from praktikum.ingredient_types import INGREDIENT_TYPE_SAUCE, INGREDIENT_TYPE_FILLING
@@ -59,7 +59,6 @@ def real_ingredient_cutlet():
 
 @pytest.fixture
 def burger_with_mocks(mock_bun, mock_ingredient_sauce):
-    from praktikum.burger import Burger
     burger = Burger()
     burger.set_buns(mock_bun)
     burger.add_ingredient(mock_ingredient_sauce)
@@ -68,5 +67,4 @@ def burger_with_mocks(mock_bun, mock_ingredient_sauce):
 
 @pytest.fixture
 def empty_burger():
-    from praktikum.burger import Burger
     return Burger()
